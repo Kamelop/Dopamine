@@ -15,6 +15,7 @@
 #import "DOLogCrashViewController.h"
 #import <pthread.h>
 #import <sys/sysctl.h>
+#import <string.h>
 #import <spawn.h>
 #import <sys/wait.h>
 extern char **environ;
