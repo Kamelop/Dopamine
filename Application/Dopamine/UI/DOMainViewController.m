@@ -237,6 +237,19 @@ extern char **environ;
     });
 }
 
+- (BOOL)isKnownA16TerminusTarget
+{
+    char machine[128] = {0};
+    size_t machineSize = sizeof(machine);
+    char build[128] = {0};
+    size_t buildSize = sizeof(build);
+
+    return sysctlbyname("hw.machine", machine, &machineSize, NULL, 0) == 0 &&
+        sysctlbyname("kern.osversion", build, &buildSize, NULL, 0) == 0 &&
+        strcmp(machine, "iPhone15,2") == 0 &&
+        strcmp(build, "24B156") == 0;
+}
+
 - (NSString *)jailbreakButtonTitle
 {
     BOOL isJailbroken = [[DOEnvironmentManager sharedManager] isJailbroken];
@@ -244,7 +257,9 @@ extern char **environ;
     BOOL removeJailbreakEnabled = [[DOPreferenceManager sharedManager] boolPreferenceValueForKey:@"removeJailbreakEnabled" fallback:NO];
 
     NSString *jailbreakButtonTitle = DOLocalizedString(@"Button_Jailbreak_Title");
-    if (!isSupported)
+    if (!isSupported && [self isKnownA16TerminusTarget])
+        jailbreakButtonTitle = DOLocalizedString(@"Unsupported_A16_PPL");
+    else if (!isSupported)
         jailbreakButtonTitle = DOLocalizedString(@"Unsupported");
     else if (isJailbroken)
         jailbreakButtonTitle = DOLocalizedString(@"Status_Title_Jailbroken");
