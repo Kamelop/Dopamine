@@ -8,6 +8,7 @@
 "Button_Jailbreak_Title" = "Jailbreak";
 "Status_Title_Jailbroken" = "Jailbroken";
 "Unsupported" = "Unsupported";
+"Unsupported_A16_PPL" = "A16 PPL/SPTM Unavailable";
 
 // Action Menu
 "Menu_Settings_Title" = "Settings";
